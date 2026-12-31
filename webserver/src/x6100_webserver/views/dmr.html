@@ -205,8 +205,11 @@ let wMap = null, wLayer = null, wHl = null, wTalker = null;
 function wInit() {
   if (typeof L === "undefined") { $("#w-map").text("The map needs internet on this device (map library)"); return; }
   wMap = L.map("w-map", {worldCopyJump: true}).setView([10, -30], 2);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {maxZoom: 10, attribution: "&copy; OpenStreetMap &copy; CARTO"}).addTo(wMap);
+  /* OpenStreetMap, darkened to the page: CARTO's free basemaps now ask for an API key */
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom: 10, className: "w-dark", attribution: "&copy; OpenStreetMap"}).addTo(wMap);
+  if (!document.getElementById("w-dark-css"))
+    $("<style id='w-dark-css'>.w-dark{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}</style>").appendTo("head");
   wLayer = L.layerGroup().addTo(wMap);
 }
 function esc(s) { return $("<div>").text(s == null ? "" : String(s)).html(); }

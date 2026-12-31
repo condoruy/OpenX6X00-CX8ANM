@@ -58,7 +58,7 @@ const sel = document.getElementById("fl-center");
 CENTERS.forEach((c, i) => { const o = document.createElement("option"); o.value = i; o.textContent = c[0]; sel.appendChild(o); });
 
 const map = L.map("fl-map").setView([fl.lat, fl.lon], 8);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   {maxZoom: 13, attribution: "&copy; OpenStreetMap"}).addTo(map);
 const layer = L.layerGroup().addTo(map);
 const home = L.circleMarker([fl.lat, fl.lon], {radius: 5, color: "#ffd24a"}).addTo(map);
